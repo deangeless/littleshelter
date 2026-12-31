@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\SpeciesController as AdminSpeciesController;
+use App\Http\Controllers\Admin\PetController as AdminPetController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PetController;
 use Illuminate\Support\Facades\Route;
@@ -13,7 +14,9 @@ Route::get('/pets/{pet}', [PetController::class, 'show'])->name('pets.show');
 //Admin
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('species', AdminSpeciesController::class)->except(['show']);
+    Route::resource('pets', AdminPetController::class)->except(['show']);
 });
+
 
 //Login
 Route::middleware('guest')->group(function () {

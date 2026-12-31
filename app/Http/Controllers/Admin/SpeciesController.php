@@ -65,7 +65,7 @@ class SpeciesController extends Controller
     {
         if ($species->pets()->exists()) {
             return redirect()->route('admin.species.index')
-                ->with('success', 'No puedes eliminar una especie que todavía tiene mascotas');
+                ->with('error', 'No puedes eliminar una especie que todavía tiene mascotas');
         }
 
         $species->delete();

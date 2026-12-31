@@ -35,12 +35,15 @@
             <nav class="nav flex-column px-3 gap-2">
 
                 <a href="{{ url('/') }}" class="nav-link text-white">
-                    Mascotas
+                    Inicio
                 </a>
 
                 @auth
-                    <a href="{{ url('admin.species.index') }}" class="nav-link text-white">
-                        Administración
+                    <a href="{{ route('admin.species.index') }}" class="nav-link text-white">
+                        Especies
+                    </a>
+                    <a href="{{ route('admin.pets.index') }}" class="nav-link text-white">
+                        Mascotas
                     </a>
                     <form method="POST" action="/logout" class="inline">
                         @csrf
@@ -60,6 +63,12 @@
                 <div class="daisy-toast toast-top toast-center" style="position: fixed; z-index: 9999;">
                     <div class="alert alert-success animate-fade-out">
                         <span>{{ session('success') }}</span>
+                    </div>
+                </div>
+            @elseif (session('error'))
+                <div class="daisy-toast toast-top toast-center" style="position: fixed; z-index: 9999;">
+                    <div class="alert alert-danger animate-fade-out">
+                        <span>{{ session('error') }}</span>
                     </div>
                 </div>
             @endif

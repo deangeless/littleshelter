@@ -1,6 +1,6 @@
 <x-layout title="Nueva especie - Little Shelter">
 
-    <h1 class="fw-light title-luna mb-4">Nueva especie</h1>
+    <h1 class="fw-light mb-4">Nueva especie</h1>
 
     <form method="POST" action="{{ route('admin.species.store') }}">
         @csrf
