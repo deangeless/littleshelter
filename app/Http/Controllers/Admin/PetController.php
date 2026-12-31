@@ -101,6 +101,21 @@ class PetController extends Controller
 
     }
 
+    public function toggleAdopted(Pet $pet)
+    {
+        if($pet->isAdopted()){
+            $pet->markAsAvailable();
+            $message = $pet->name . ' volvió a estar en adopción.';
+        }else{
+            $pet->markAsAdopted();
+            $message = $pet->name . ' fue marcado como adoptado. ¡Felicidades!';
+        }
+
+        return redirect()->route('admin.pets.index')
+            ->with('success', $message);
+
+    }
+
     private function validated(Request $request): array
     {
         $validated = $request->validate([

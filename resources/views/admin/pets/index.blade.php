@@ -44,6 +44,15 @@
                         </td>
                         <td class="text-end">
 
+                            <form method="POST" action="{{ route('admin.pets.toggle-adopted', $pet) }}" class="d-inline">
+                                @csrf
+                                @method('PATCH')
+                                
+                                <button type="submit" class="btn btn-outline-dark btn-sm">
+                                    {{ $pet->isAdopted() ? 'En adopcion' : 'Adoptado' }}
+                                </button>
+                            </form>
+
                             <a href="{{ route('admin.pets.edit', $pet) }}" class="btn btn-outline-success btn-sm">Editar</a>
 
                             <form method="POST" action="{{ route('admin.pets.destroy', $pet) }}" class="d-inline"

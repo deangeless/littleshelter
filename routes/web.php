@@ -15,6 +15,8 @@ Route::get('/pets/{pet}', [PetController::class, 'show'])->name('pets.show');
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('species', AdminSpeciesController::class)->except(['show']);
     Route::resource('pets', AdminPetController::class)->except(['show']);
+    Route::patch('pets/{pet}/toggle-adopted', [AdminPetController::class, 'toggleAdopted'])
+        ->name('pets.toggle-adopted');
 });
 
 
