@@ -3,13 +3,13 @@
     <h1 class="fw-light mb-4">Mascotas en adopción</h1>
 
     <div class="d-flex flex-wrap gap-2 mb-4">
-        <a href="{{ route('pets.index') }}"
+        <a href="{{ route('pets.index', $species) }}"
             class="btn btn-sm {{ $speciesSlug === '' ? 'btn-dark' : 'btn-outline-dark' }}">
             Todas
         </a>
 
         @foreach($species as $speciesOption)
-            <a href="{{ route('pets.index', ['species' => $speciesOption->slug]) }}"
+            <a href="{{ route('species.show', $speciesOption) }}"
                 class="btn btn-sm {{ $speciesSlug === $speciesOption->slug ? 'btn-dark' : 'btn-outline-dark' }}">
                 {{ $speciesOption->name }}
             </a>
