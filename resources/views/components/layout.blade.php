@@ -35,16 +35,20 @@
             <nav class="nav flex-column px-3 gap-2">
 
                 <a href="{{ url('/') }}" class="nav-link text-white">
-                    Dashboard
-                </a>
-
-                <a href="#" class="nav-link text-white">
                     Mascotas
                 </a>
 
-                <a href="#" class="nav-link text-white">
-                    Especies
-                </a>
+                @auth
+                    <a href="{{ url('admin.species.index') }}" class="nav-link text-white">
+                        Administración
+                    </a>
+                    <form method="POST" action="/logout" class="inline">
+                        @csrf
+                        <button type="submit" class="nav-link text-white">Logout</button>
+                    </form>
+                @else
+                    <a href="/login" class="nav-link text-white">Iniciar Sesión</a>
+                @endauth
 
             </nav>
 
@@ -53,13 +57,8 @@
         <main class="container py-4 mx-4">
 
             @if(session('success'))
-                <div class="toast toast-top toast-center">
+                <div class="daisy-toast toast-top toast-center" style="position: fixed; z-index: 9999;">
                     <div class="alert alert-success animate-fade-out">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
                         <span>{{ session('success') }}</span>
                     </div>
                 </div>

@@ -1,8 +1,29 @@
 <?php
 
+use App\Http\Controllers\Admin\SpeciesController as AdminSpeciesController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PetController;
 use Illuminate\Support\Facades\Route;
 
+
+//Public
 Route::get('/', [PetController::class, 'index'])->name('pets.index');
 Route::get('/pets/{pet}', [PetController::class, 'show'])->name('pets.show');
+
+//Admin
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::resource('species', AdminSpeciesController::class)->except(['show']);
+});
+
+//Login
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store']);
+});
+
+//Logout
+Route::post('/logout', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
 

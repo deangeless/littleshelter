@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@plugin 'daisyui';
+@plugin "daisyui";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -42,4 +42,31 @@
     font-weight: 500;
     font-size: 17px;
 
+}
+
+@keyframes fade-out {
+    0%, 70% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fade-out {
+    animation: fade-out 3s ease forwards;
+}
+
+.daisy-toast {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
 }
